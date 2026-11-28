@@ -52,10 +52,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 5px 8px -2px rgba(0,0,0,.45)}
 .handle-hint{font-size:15px;font-weight:700;color:var(--ink);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-#intro.opening .shutter{animation:rollup 2.1s cubic-bezier(.55,.05,.4,1) forwards}
+#intro.opening .shutter{animation:rollup .9s cubic-bezier(.65,0,.25,1) forwards}
 #intro.opening .shutter-inner{animation:rattle .07s linear infinite}
 #intro.opening .handle-hint{animation:none;opacity:0}
-@keyframes rollup{0%{transform:translateY(0)}6%{transform:translateY(-2.5%)}10%{transform:translateY(-1.5%)}26%{transform:translateY(-22%)}30%{transform:translateY(-20%)}55%{transform:translateY(-58%)}59%{transform:translateY(-55%)}100%{transform:translateY(-104%)}}
+@keyframes rollup{0%{transform:translateY(0)}100%{transform:translateY(-104%)}}
 @keyframes rattle{0%{transform:translateX(0)}25%{transform:translateX(1.2px)}50%{transform:translateX(-1px)}75%{transform:translateX(.6px)}}
 
 /* ============ 스티커 (노랑 + 파랑) ============ */
@@ -575,7 +575,7 @@ footer .btn{margin-top:26px}
   function rattleSound(){
     try{
       const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
-      const ctx = new AC(), sr = ctx.sampleRate, dur = 1.9;
+      const ctx = new AC(), sr = ctx.sampleRate, dur = .9;
       const buf = ctx.createBuffer(1, sr*dur, sr), d = buf.getChannelData(0);
       for(let i=0;i<d.length;i++){
         const t = i/sr, ph = (t*(26 - t*6))%1;
@@ -598,9 +598,9 @@ footer .btn{margin-top:26px}
   function openShutter(withSound){
     if(opened) return; opened = true; clearTimeout(autoTimer);
     if(withSound) rattleSound();
-    if(navigator.vibrate) try{ navigator.vibrate([18,40,18,40,18,60,30]); }catch(e){}
+    if(navigator.vibrate) try{ navigator.vibrate([20,30,40]); }catch(e){}
     intro.classList.add('opening');
-    setTimeout(revealHero, 1900);
+    setTimeout(revealHero, 850);
   }
   intro.addEventListener('click', e => {
     if(window.garageEnableTilt) window.garageEnableTilt();

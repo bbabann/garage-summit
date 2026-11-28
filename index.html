@@ -223,6 +223,14 @@ section{padding:72px var(--gutter);position:relative}
 .t-investor{--c:var(--yellow);--fg:var(--ink)}
 .t-advisor{--c:var(--ink);--fg:#fff}
 .t-operator{--c:var(--blue-l);--fg:var(--blue)}
+/* 참석자 접기/펼치기 */
+.grid.clipped{position:relative}
+.grid.clipped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(244,244,240,0),var(--bg-2))}
+.more{display:flex;justify-content:center;margin-top:22px}
+.more[hidden]{display:none}
+.more-btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:13px 26px;font-size:15px;font-weight:700;cursor:pointer}
+.more-btn:hover{background:var(--ink);color:#fff}
 .empty{padding:50px 0;text-align:center;color:var(--muted);font-size:15px;display:none}
 
 /* ============ 푸터 ============ */
@@ -405,6 +413,7 @@ footer .btn{margin-top:26px}
       <div class="chips" id="chips" role="toolbar" aria-label="역할별 보기"></div>
     </div>
     <div class="grid" id="grid"></div>
+    <div class="more" id="more" hidden><button class="btn more-btn" id="moreBtn" type="button" aria-controls="grid" aria-expanded="false"></button></div>
     <div class="empty" id="empty">찾는 분이 없어요. 다른 이름으로 검색해보세요.</div>
   </div>
 </section>
@@ -655,18 +664,32 @@ footer .btn{margin-top:26px}
   const counts = people.reduce((a,p)=>(a[p.type]=(a[p.type]||0)+1,a),{all:people.length});
   const chips = document.getElementById('chips');
   chips.innerHTML = Object.keys(LABEL).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${LABEL[k]}<i>${counts[k]||0}</i></button>`).join('');
-  let cat='all';
+  let cat='all', expanded=false;
+  const LIMIT = 6;                                      // 접혀 있을 때 보여줄 인원
   const q = document.getElementById('q'), cnt = document.getElementById('cnt'), empty = document.getElementById('empty');
+  const more = document.getElementById('more'), moreBtn = document.getElementById('moreBtn');
   function apply(){
     const term = q.value.trim().toLowerCase(); let n=0;
+    const showAll = expanded || !!term;                 // 검색 중에는 결과를 모두 보여줌
     cards.forEach(c=>{
       const ok = (cat==='all' || c.dataset.type===cat) && (!term || c.dataset.q.includes(term));
-      c.style.display = ok ? '' : 'none';
-      if(ok){ n++; c.classList.add('in'); }
+      const show = ok && (showAll || n < LIMIT);
+      c.style.display = show ? '' : 'none';
+      if(ok) n++;
+      if(show) c.classList.add('in');
     });
     cnt.textContent = `${n}명`;
     empty.style.display = n ? 'none' : 'block';
+    more.hidden = !!term || n <= LIMIT;
+    grid.classList.toggle('clipped', !showAll && n > LIMIT);
+    moreBtn.textContent = expanded ? '접기 ↑' : `전체 보기 (${n}명) ↓`;
+    moreBtn.setAttribute('aria-expanded', expanded);
   }
+  moreBtn.addEventListener('click', ()=>{
+    expanded = !expanded;
+    apply();
+    if(!expanded) document.getElementById('manifest').scrollIntoView({behavior:'smooth', block:'start'});
+  });
   chips.addEventListener('click', e=>{
     const b = e.target.closest('.chip'); if(!b) return;
     cat = b.dataset.k;

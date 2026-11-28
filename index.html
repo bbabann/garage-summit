@@ -78,6 +78,26 @@ section{padding:72px var(--gutter);position:relative}
 .wrap{max-width:1080px;margin:0 auto}
 .sec-title{font-weight:900;font-size:clamp(34px,9.5vw,60px);line-height:1.1;letter-spacing:-.03em;margin-bottom:28px}
 .sec-title em{font-style:normal;color:inherit}
+/* 후원사 */
+.sp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.sp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 12px 30px}
+.sp:nth-child(2n){border-left:1.5px solid var(--line)}
+.sp:nth-child(n+3){border-top:1.5px solid var(--line)}
+.sp-logo{height:76px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.sp-logo img{max-height:76px;max-width:82%;object-fit:contain}
+.sp-logo img + span{display:none}
+.sp-logo span{font-family:var(--logo);font-size:clamp(22px,6vw,30px);letter-spacing:.04em;color:var(--ink)}
+.sp h3{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sp p{font-size:14px;color:var(--muted);margin-top:6px}
+.sp a{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+@media(min-width:900px){
+  .sp-grid{grid-template-columns:repeat(4,1fr)}
+  .sp{padding:40px 16px 44px}
+  .sp+.sp{border-left:1.5px solid var(--line)}
+  .sp:nth-child(n+3){border-top:0}
+  .sp-logo{height:110px}.sp-logo img{max-height:110px}
+  .sp h3{font-size:20px}
+}
 .why{background:var(--bg-2)}
 .why-list{display:grid;gap:14px}
 .why-item{border-top:2px solid var(--ink);padding-top:18px}
@@ -281,6 +301,33 @@ footer .btn{margin-top:26px}
         <div class="peel" aria-hidden="true"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sponsors" id="sponsors">
+  <div class="wrap">
+    <h2 class="sec-title">후원사</h2>
+    <ul class="sp-grid">
+      <li class="sp">
+        <div class="sp-logo"><img src="sponsors/minwoo.png" alt="민우세무법인 로고" onerror="this.remove()"><span>Minwoo Group</span></div>
+        <h3>민우세무법인</h3><p>세무·회계 자문</p>
+        <a href="https://mwtax-banpo.co.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+      </li>
+      <li class="sp">
+        <div class="sp-logo"><img src="sponsors/rx.png" alt="RX 로고" onerror="this.remove()"><span>RX</span></div>
+        <h3>RX</h3><p>SMR 기술 개발</p>
+      </li>
+      <li class="sp">
+        <div class="sp-logo"><img src="sponsors/willaw.png" alt="윌로특허법률사무소 로고" onerror="this.remove()"><span>WILLAW</span></div>
+        <h3>윌로특허법률사무소</h3><p>특허·지식재산 자문</p>
+        <a href="https://willawip.com/" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+      </li>
+      <li class="sp">
+        <div class="sp-logo"><img src="sponsors/metacode.png" alt="메타코드 로고" onerror="this.remove()"><span>MetaCode</span></div>
+        <h3>메타코드</h3><p>AI 업무 자동화 기업교육</p>
+        <a href="https://www.metacodebiz.com/" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+      </li>
+    </ul>
   </div>
 </section>
 

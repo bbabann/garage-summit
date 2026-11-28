@@ -36,7 +36,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .handle-bar{width:110px;height:10px;background:var(--ink)}
 .handle-hint{font-size:15px;font-weight:700;color:var(--ink);animation:blink 1.2s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-.skip{position:absolute;right:var(--gutter);top:calc(env(safe-area-inset-top) + 12px);font-size:14px;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 #intro.opening .shutter{animation:rollup 2.1s cubic-bezier(.55,.05,.4,1) forwards}
 #intro.opening .shutter-inner{animation:rattle .07s linear infinite}
 #intro.opening .handle-hint{animation:none;opacity:0}
@@ -176,7 +175,8 @@ footer .btn{margin-top:26px}
 .hero .title .hl{color:var(--blue)}
 
 /* About · 날짜 */
-.hero .when{margin-top:18px;font-weight:800;font-size:18px;color:var(--ink)}
+.hero .when{margin-top:20px;font-family:var(--logo);font-weight:400;font-size:clamp(17px,4.6vw,24px);letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.hero .when .dot{margin:0 .35em;opacity:.75}
 .about{background:var(--bg-2)}
 .about-grid{display:grid;gap:8px}
 .about p{font-size:16px;line-height:1.8;color:#3a3f47}
@@ -231,13 +231,12 @@ footer .btn{margin-top:26px}
       </div>
     </div>
   </div>
-  <button class="skip" id="skip">건너뛰기</button>
 </div>
 
 <header class="hero" id="top">
   <canvas id="fall" aria-hidden="true"></canvas>
   <h1 class="title">Garage<br><span class="hl">Summit</span></h1>
-  <p class="when">2026. 12. 1 (화) · 청담</p>
+  <p class="when">Tue, Dec 1, 2026 <span class="dot">·</span> Cheongdam, Seoul</p>
   <canvas id="fallFront" aria-hidden="true"></canvas>
 </header>
 
@@ -465,7 +464,6 @@ footer .btn{margin-top:26px}
     setTimeout(revealHero, 1900);
   }
   intro.addEventListener('click', e => {
-    if(e.target.id === 'skip'){ opened = true; clearTimeout(autoTimer); revealHero(); return; }
     if(window.garageEnableTilt) window.garageEnableTilt();
     openShutter(true);
   });

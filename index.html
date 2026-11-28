@@ -183,6 +183,21 @@ section{padding:72px var(--gutter);position:relative}
 .wb-links a:active{background:var(--ink);color:#fff}
 .wb-bar{background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px,var(--ink) 12px 15px,transparent 15px 17px);
   margin:10px 7px}
+/* 모바일: 라벨을 2열로 작게 */
+@media(max-width:619px){
+  .grid{grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+  .waybill{grid-template-columns:1fr 16px;border-radius:5px}
+  .wb-head{padding:6px 8px;gap:4px}
+  .wb-head b{font-size:11px}
+  .wb-head span{font-size:10px;letter-spacing:.02em;white-space:nowrap}
+  .wb-name{padding:8px 8px 7px;font-size:17px}
+  .wb-co{padding:7px 8px 8px}
+  .wb-co div{font-size:12px;line-height:1.35}
+  .wb-co p{font-size:11px;line-height:1.35}
+  .wb-links{gap:4px;padding:7px 8px 8px}
+  .wb-links a{font-size:10.5px;padding:4px 6px;min-height:22px}
+  .wb-bar{margin:7px 4px}
+}
 .t-founder{--c:var(--blue);--fg:#fff}
 .t-investor{--c:var(--yellow);--fg:var(--ink)}
 .t-advisor{--c:var(--ink);--fg:#fff}

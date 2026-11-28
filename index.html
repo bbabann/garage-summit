@@ -78,6 +78,30 @@ section{padding:72px var(--gutter);position:relative}
 .wrap{max-width:1080px;margin:0 auto}
 .sec-title{font-weight:700;font-size:clamp(26px,7vw,42px);line-height:1.2;letter-spacing:-.025em;margin-bottom:24px}
 .sec-title em{font-style:normal;color:inherit}
+/* 장소 */
+.place-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:-8px 0 26px}
+.place-head p{font-size:16px;color:var(--muted)}
+.place-head a{flex:none;font-size:14px;font-weight:600;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.place-pics{display:grid;gap:10px}
+.place-pics figure{margin:0;overflow:hidden;border-radius:4px;background:#2a2622;aspect-ratio:4/3}
+.place-pics:has(figure.nopic + figure.nopic){display:none}
+.place-pics figure.nopic{background:linear-gradient(135deg,#3a2f28,#1f1b18)}
+.place-pics img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){.place-pics{grid-template-columns:1.6fr 1fr;gap:16px}.place-pics figure{aspect-ratio:auto;height:440px}}
+.y25{background:var(--bg-2)}
+/* 2025 행사 기록 */
+.y25-grid{display:grid;gap:28px;align-items:center}
+.y25-lede{font-size:16px;line-height:1.8;color:#3a3f47}
+.y25-link{display:inline-block;margin-top:22px;font-size:15px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.y25-art{position:relative;display:block;aspect-ratio:16/9;background:#222;border-radius:14px;overflow:hidden;color:#fff;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.y25-art:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(0,0,0,.45)}
+.y25-lines{position:absolute;inset:-20%;transform:rotate(-4deg);opacity:.5;
+  background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.35) 50%,transparent calc(50% + .5px)) 0 0/50% 100%,
+             linear-gradient(0deg,transparent calc(50% - .5px),rgba(255,255,255,.35) 50%,transparent calc(50% + .5px)) 0 0/100% 62%}
+.y25-type{position:absolute;left:8%;top:50%;transform:translateY(-50%) rotate(-4deg);font-family:var(--logo);text-transform:uppercase;
+  font-size:clamp(34px,10vw,64px);line-height:.92;letter-spacing:-.01em}
+@media(min-width:900px){.y25-grid{grid-template-columns:1fr 1.15fr;gap:60px}.y25-type{font-size:58px}}
 /* 후원사 */
 .sp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
 .sp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 12px 30px}
@@ -348,6 +372,33 @@ footer .btn{margin-top:26px}
   </div>
 </section>
 
+<section class="place" id="place">
+  <div class="wrap">
+    <h2 class="sec-title">청담 피플더테라스</h2>
+    <div class="place-head">
+      <p>1층에서 만납니다.</p>
+      <a href="https://map.naver.com/p/search/%EC%B2%AD%EB%8B%B4%20%ED%94%BC%ED%94%8C%EB%8D%94%ED%85%8C%EB%9D%BC%EC%8A%A4" target="_blank" rel="noopener">지도에서 보기 ↗</a>
+    </div>
+    <div class="place-pics">
+      <figure><img src="place/1.jpg" alt="청담 피플더테라스 실내" loading="lazy" onerror="this.parentNode.classList.add('nopic');this.remove()"></figure>
+      <figure><img src="place/2.jpg" alt="청담 피플더테라스 라운지" loading="lazy" onerror="this.parentNode.classList.add('nopic');this.remove()"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="y25" id="archive">
+  <div class="wrap y25-grid">
+    <div>
+      <h2 class="sec-title">첫 만남의 기록</h2>
+      <p class="y25-lede">콴다 이용재 대표의 기조연설과 함께한 1차 행사.<br>당시의 소개와 프로그램은 행사 사이트에서 볼 수 있습니다.</p>
+      <a class="y25-link" href="https://garage2025.framer.website/" target="_blank" rel="noopener">2025 행사 사이트 보기 ↗</a>
+    </div>
+    <a class="y25-art" href="https://garage2025.framer.website/" target="_blank" rel="noopener" aria-label="2025 행사 사이트 보기">
+      <span class="y25-lines" aria-hidden="true"></span>
+      <span class="y25-type">Startup<br>Founders<br>Summit<br>2025</span>
+    </a>
+  </div>
+</section>
 
 <script type="text/plain" id="csv">이름,회사,직책·직급,링크드인,회사 사이트,인스타그램,유튜브,회사 사이트 2
 강대엽,커리어블,대표,,,,,

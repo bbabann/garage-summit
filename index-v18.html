@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Garage Summit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#ffffff; --bg-2:#f4f4f0; --line:#e1e1da;
+  --ink:#111318; --muted:#6b6f76;
+  --yellow:#ffd31a; --blue:#2350f5; --blue-l:#dbe4ff;
+  --logo:'Anton',Impact,sans-serif;
+  --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif;
+  --gutter:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body.locked{overflow:hidden;height:100svh}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ============ 셔터 인트로 (밝은 셔터) ============ */
+#intro{position:fixed;inset:0;z-index:100}
+#intro.gone{display:none}
+.shutter{position:absolute;inset:0;will-change:transform;background:repeating-linear-gradient(180deg,#ececee 0 14px,#dadadf 14px 18px)}
+.shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:#c9c9cf}
+.shutter-inner{position:absolute;inset:0}
+.shutter-center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(80vw,340px)}
+.handle{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap}
+.handle-bar{width:110px;height:10px;background:var(--ink)}
+.handle-hint{font-size:15px;font-weight:700;color:var(--ink);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.skip{position:absolute;right:var(--gutter);top:calc(env(safe-area-inset-top) + 12px);font-size:14px;color:var(--muted);padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+#intro.opening .shutter{animation:rollup 2.1s cubic-bezier(.55,.05,.4,1) forwards}
+#intro.opening .shutter-inner{animation:rattle .07s linear infinite}
+#intro.opening .handle-hint{animation:none;opacity:0}
+@keyframes rollup{0%{transform:translateY(0)}6%{transform:translateY(-2.5%)}10%{transform:translateY(-1.5%)}26%{transform:translateY(-22%)}30%{transform:translateY(-20%)}55%{transform:translateY(-58%)}59%{transform:translateY(-55%)}100%{transform:translateY(-104%)}}
+@keyframes rattle{0%{transform:translateX(0)}25%{transform:translateX(1.2px)}50%{transform:translateX(-1px)}75%{transform:translateX(.6px)}}
+
+/* ============ 스티커 (노랑 + 파랑) ============ */
+.sticker{background:var(--yellow);color:var(--blue);padding:6px}
+.sticker-in{border:2px solid var(--blue);display:flex;align-items:center;gap:14px;padding:14px 16px}
+.sticker svg{flex:none}
+.sticker .s-big{font-weight:900;font-size:clamp(34px,10vw,46px);line-height:1;letter-spacing:-.02em}
+.sticker .s-logo{font-family:var(--logo);font-size:clamp(22px,6.4vw,28px);line-height:1;margin-top:6px;letter-spacing:.02em}
+.sticker .s-small{font-weight:600;font-size:13px;margin-top:8px;color:var(--ink)}
+
+/* ============ 히어로 (하늘 3D) ============ */
+.hero{position:relative;min-height:100svh;padding:calc(env(safe-area-inset-top) + 64px) var(--gutter) 64px;background:#cfe6f6;color:var(--ink);
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#fall{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+.hero>*:not(#fall){position:relative;z-index:1}
+.eyebrow{font-size:15px;font-weight:800;color:var(--blue)}
+.title{font-family:var(--logo);font-size:clamp(68px,23vw,180px);line-height:.86;margin-top:14px;text-transform:uppercase;color:var(--ink)}
+.title .hl{color:var(--blue)}
+.lede{max-width:30ch;margin-top:20px;font-size:16px;line-height:1.65;color:#2c3440;font-weight:500}
+.cta-row{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn:active{opacity:.85}
+
+/* ============ 테이프 ============ */
+.tape{position:relative;background:var(--yellow);color:var(--ink);overflow:hidden;white-space:nowrap;padding:11px 0}
+.tape.blue{background:var(--blue);color:#fff}
+.tape-track{display:inline-flex;animation:marquee 30s linear infinite}
+.tape.blue .tape-track{animation-direction:reverse;animation-duration:36s}
+.tape span{font-weight:800;font-size:17px;padding:0 14px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ 섹션 ============ */
+section{padding:72px var(--gutter);position:relative}
+.wrap{max-width:1080px;margin:0 auto}
+.sec-title{font-weight:900;font-size:clamp(34px,9.5vw,60px);line-height:1.1;letter-spacing:-.03em;margin-bottom:28px}
+.sec-title em{font-style:normal;color:var(--blue)}
+.why{background:var(--bg-2)}
+.why-list{display:grid;gap:14px}
+.why-item{border-top:2px solid var(--ink);padding-top:18px}
+.why-item h3{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.why-item p{color:#4a4f57;font-size:15px;line-height:1.7;margin-top:6px}
+
+/* 행사 정보 송장 */
+.label-wrap{display:flex;justify-content:center}
+.ship{background:#fff;color:var(--ink);width:100%;max-width:520px;position:relative;border:2px solid var(--ink)}
+.ship-top{display:flex;justify-content:space-between;align-items:stretch;border-bottom:2px solid var(--ink)}
+.ship-top .carrier{padding:14px;font-family:var(--logo);font-size:30px;line-height:.9}
+.ship-top .svc{background:var(--blue);color:#fff;padding:12px 18px;display:flex;align-items:center;font-weight:900;font-size:20px}
+.ship-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid var(--ink)}
+.ship-cell{padding:14px}
+.ship-cell+.ship-cell{border-left:1.5px solid var(--ink)}
+.ship-cell .k{font-size:13px;font-weight:600;color:var(--muted)}
+.ship-cell .v{font-weight:800;font-size:21px;margin-top:4px;letter-spacing:-.02em;line-height:1.3}
+.ship-cell .v.tba{color:var(--blue)}
+.bars{margin:16px 14px;height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px,var(--ink) 12px 15px,transparent 15px 16px)}
+.ship-stick{position:absolute;right:12px;bottom:58px;width:132px}
+.ship-stick .sticker-in{padding:8px 10px;gap:8px}
+.ship-stick .s-mid{font-weight:900;font-size:17px;line-height:1.15}
+.note{margin-top:18px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* ============ 참가자: 송장 스티커 ============ */
+.manifest{background:var(--bg-2)}
+.lede-l{font-size:16px;line-height:1.65;color:#4a4f57;margin:-12px 0 24px}
+.m-top{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;z-index:10;background:var(--bg-2);
+  margin:0 calc(var(--gutter)*-1);padding:12px var(--gutter);border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--ink);padding:0 14px}
+.search:focus-within{border-color:var(--blue)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:500 16px var(--sans);padding:13px 0;min-width:0}
+.search input::placeholder{color:#9a9ea5}
+.search .cnt{font-size:13px;color:var(--muted);white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--gutter)*-1);padding-right:var(--gutter)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:14px;font-weight:700;padding:9px 14px;border:1.5px solid #c9cad0;color:#41454c;background:#fff}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.5;margin-left:5px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+
+.waybill{background:#fff;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 30px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.waybill.in{opacity:1;transform:none}
+.wb-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:9px 14px;
+  background:var(--c);color:var(--fg);border-bottom:1.5px solid var(--ink)}
+.wb-head b{font-weight:800;font-size:14px}
+.wb-head span{font-family:var(--logo);font-size:15px;letter-spacing:.03em}
+.wb-body{border-right:1.5px solid var(--ink);min-width:0}
+.wb-name{padding:14px 14px 12px;font-weight:900;font-size:24px;letter-spacing:-.02em;line-height:1.15;border-bottom:1.5px solid var(--ink)}
+.wb-co{padding:10px 14px 12px}
+.wb-co div{font-weight:700;font-size:15px;line-height:1.4}
+.wb-co p{font-size:14px;color:#585d65;margin-top:2px;line-height:1.45}
+.wb-links{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 12px;border-top:1.5px dashed #b9bbc1}
+.wb-links a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);padding:6px 9px;line-height:1;min-height:30px;display:inline-flex;align-items:center;border-radius:3px}
+.wb-links a:active{background:var(--ink);color:#fff}
+.wb-bar{background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 8px,var(--ink) 8px 9px,transparent 9px 12px,var(--ink) 12px 15px,transparent 15px 17px);
+  margin:10px 7px}
+.t-founder{--c:var(--blue);--fg:#fff}
+.t-investor{--c:var(--yellow);--fg:var(--ink)}
+.t-advisor{--c:var(--ink);--fg:#fff}
+.t-operator{--c:var(--blue-l);--fg:var(--blue)}
+.empty{padding:50px 0;text-align:center;color:var(--muted);font-size:15px;display:none}
+
+/* ============ 푸터 ============ */
+footer{padding:72px var(--gutter) calc(env(safe-area-inset-bottom) + 56px);text-align:center;
+  background:repeating-linear-gradient(180deg,#ececee 0 14px,#dadadf 14px 18px)}
+.f-title{font-weight:900;font-size:clamp(36px,11vw,72px);line-height:1.1;letter-spacing:-.03em}
+.f-sub{margin-top:12px;color:#4a4f57;font-size:15px}
+footer .btn{margin-top:26px}
+
+@media (prefers-reduced-motion:reduce){
+  #intro.opening .shutter{animation:fade .5s forwards}
+  #intro.opening .shutter-inner{animation:none}
+  .tape-track{animation:none}
+  .waybill{transition:none}
+  @keyframes fade{to{opacity:0}}
+}
+@media(min-width:900px){
+  :root{--gutter:40px}
+  .why-list{grid-template-columns:repeat(3,1fr);gap:30px}
+}
+
+/* 둥근 버튼류 */
+.btn,.chip,.search,.wb-links a,.handle-bar{border-radius:999px}
+.btn{padding:14px 24px}
+.search{padding:0 18px}
+.waybill{border-radius:12px}
+
+/* 진한 하늘 위 글자 */
+.hero{background:#3d7fe0;color:var(--ink)}
+.hero .title{color:var(--ink)}
+.hero .title .hl{color:var(--blue)}
+
+/* About · 날짜 */
+.hero .when{margin-top:18px;font-weight:800;font-size:18px;color:var(--ink)}
+.about{background:var(--bg-2)}
+.about-grid{display:grid;gap:8px}
+.about p{font-size:16px;line-height:1.8;color:#3a3f47}
+.about p+p{margin-top:16px}
+.about .closing{margin-top:28px;padding-top:20px;border-top:1.5px solid var(--line);font-size:15px;color:#4a4f57}
+.ship-cell .v .sub{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-top:2px}
+@media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;gap:60px}}
+
+/* 히어로 텍스트 전부 흰색 */
+.hero,.hero .title,.hero .title .hl,.hero .when{color:#fff}
+
+/* 글자 앞을 지나는 박스 레이어 */
+.hero>#fallFront{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none}
+
+/* 송장 스티커 (3D 종이) */
+#details{background:var(--bg-2)}
+.label-wrap{perspective:900px;padding:10px 0 20px}
+.ship{border:0;border-radius:18px;border-bottom-right-radius:0;padding:9px;background:#fff;outline:1px solid #dddcd4;
+  transform-style:preserve-3d;will-change:transform;transform:rotateZ(-1deg);
+  box-shadow:var(--shx,0px) var(--shy,18px) 34px -14px rgba(25,35,60,.32)}
+.ship::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 90% at var(--sx,50%) var(--sy,40%),rgba(255,255,255,.55),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
+.ship-in{border:2px solid var(--ink);border-radius:10px;border-bottom-right-radius:0;overflow:hidden;background:#fff}
+.ship-top{border-radius:8px 8px 0 0}
+.peel{position:absolute;right:-1px;bottom:-1px;width:44px;height:44px;
+  background:linear-gradient(135deg,transparent 50%,var(--bg-2) 50%)}
+.peel::before{content:"";position:absolute;inset:0;transform-origin:100% 0;
+  transform:rotate3d(1,1,0,var(--pa,14deg));
+  background:linear-gradient(135deg,transparent 50%,#e6e4dc 50%,#f4f3ee 80%);clip-path:polygon(0 0,100% 0,0 100%);
+  background:linear-gradient(315deg,#e4e2da,#f6f5f0)}
+.ship-stick{bottom:64px}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro" role="dialog" aria-label="차고 문 열기">
+  <div class="shutter">
+    <div class="shutter-inner">
+      <div class="shutter-center">
+        <div class="sticker"><div class="sticker-in">
+          <svg width="50" height="72" viewBox="0 0 54 78" aria-hidden="true"><path d="M4 2h46c1 14-1 27-9 34-4 3-8 5-11 5v24h11v9H13v-9h11V41c-3 0-7-2-11-5C5 29 3 16 4 2z" fill="#2350f5"/><path d="M29 8l-9 16h7l-5 14 12-19h-7l5-11z" fill="#ffd31a"/></svg>
+          <div style="text-align:left">
+            <div class="s-big">취급주의</div>
+            <div class="s-logo">GARAGE SUMMIT</div>
+          </div>
+        </div></div>
+      </div>
+      <div class="handle">
+        <div class="handle-bar"></div>
+        <div class="handle-hint">탭해서 셔터 올리기 ↑</div>
+      </div>
+    </div>
+  </div>
+  <button class="skip" id="skip">건너뛰기</button>
+</div>
+
+<header class="hero" id="top">
+  <canvas id="fall" aria-hidden="true"></canvas>
+  <h1 class="title">Garage<br><span class="hl">Summit</span></h1>
+  <p class="when">2026. 12. 1 (화) · 청담</p>
+  <canvas id="fallFront" aria-hidden="true"></canvas>
+</header>
+
+<div class="tape" aria-hidden="true"><div class="tape-track" id="tape1"></div></div>
+<div class="tape blue" aria-hidden="true"><div class="tape-track" id="tape2"></div></div>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <h2 class="sec-title">하는 일은 달라도,<br>서로 도울 수 <em>있으니까.</em></h2>
+    <div>
+      <p>각자의 자리에서 사업을 만들고, 투자하고, 전문성을 쌓아가는 사람들이 모입니다. 어려운 시기일수록 서로의 경험과 작은 도움이 큰 힘이 된다고 믿습니다.</p>
+      <p>스타트업 대표·임원·핵심 멤버, VC, 전문직과 주최자의 지인까지. 서로의 고민을 듣고 기꺼이 도와줄 분들을 주최자가 직접 초대합니다.</p>
+      <p class="closing">명함에 적힌 회사와 직함을 넘어,<br>그 사람이 하는 일과 생각을 만나는 자리.</p>
+    </div>
+  </div>
+</section>
+
+<section id="details">
+  <div class="wrap">
+    <h2 class="sec-title">행사 <em>정보</em></h2>
+    <p class="lede-l">좋은 사람들과 편하게 이야기하고,<br>서로의 고민에 도움을 나누는 저녁.</p>
+    <div class="label-wrap">
+      <div class="ship"><div class="ship-in">
+        <div class="ship-top">
+          <div class="carrier">GARAGE<br>SUMMIT</div>
+          <div class="svc">빠른배송</div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-cell"><div class="k">Date</div><div class="v">12월 1일 화요일</div></div>
+          <div class="ship-cell"><div class="k">Time</div><div class="v">19:00 — 익일 01:00</div></div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-cell" style="grid-column:1/-1"><div class="k">Venue</div><div class="v">청담 피플더테라스 1층</div></div>
+        </div>
+        <div class="ship-row">
+          <div class="ship-cell"><div class="k">Fee</div><div class="v">무료<span class="sub">음식·주류 제공</span></div></div>
+          <div class="ship-cell"><div class="k">Guests</div><div class="v"><span id="pcount">—</span>명</div></div>
+        </div>
+        <div class="bars"></div>
+        </div>
+        <div class="peel" aria-hidden="true"></div>
+        <div class="ship-stick">
+          <div class="sticker"><div class="sticker-in">
+            <svg width="20" height="30" viewBox="0 0 54 78" aria-hidden="true"><path d="M4 2h46c1 14-1 27-9 34-4 3-8 5-11 5v24h11v9H13v-9h11V41c-3 0-7-2-11-5C5 29 3 16 4 2z" fill="#2350f5"/><path d="M29 8l-9 16h7l-5 14 12-19h-7l5-11z" fill="#ffd31a"/></svg>
+            <div class="s-mid">취급주의<br>아이디어</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">개별 초대로 함께하는 자리입니다.</p>
+  </div>
+</section>
+
+<section class="manifest" id="manifest">
+  <div class="wrap">
+    <h2 class="sec-title">이번 차고에<br>실린 <em>사람들</em></h2>
+    <div class="m-top">
+      <label class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="이름이나 회사로 검색" autocomplete="off" aria-label="참가자 검색">
+        <span class="cnt" id="cnt"></span>
+      </label>
+      <div class="chips" id="chips" role="toolbar" aria-label="역할별 보기"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">찾는 분이 없어요. 다른 이름으로 검색해보세요.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-title">서로의 일에<br>힘을 보태는 사람들.</div>
+  <button class="btn btn-blue" id="replay">셔터 내리기 ↓</button>
+</footer>
+
+<script type="text/plain" id="csv">이름,회사,직책·직급,링크드인,회사 사이트,인스타그램,유튜브,회사 사이트 2
+강대엽,커리어블,대표,,,,,
+강승윤,메타코드에이치,대표,https://www.linkedin.com/in/seung-yun-kang-8bb0a4254,https://www.metacodebiz.com/,,,
+강인우,커스터디파이,대표이사,https://www.linkedin.com/in/inwookk,https://kustodyfi.com/,,,
+강지후,플랜튜터,대표,https://www.linkedin.com/in/jihoo-kang,https://www.plantutor.kr/,https://www.instagram.com/jihxxkang/,,
+강해준,중소벤처기업부,사무관,https://www.linkedin.com/in/%ED%95%B4%EC%A4%80-%EA%B0%95-a54a90155,,,,
+강현주,주식회사 미지데이,대표,https://www.linkedin.com/in/hyeonjookang010309,https://www.daezls.com/,,,
+강형구,Far Far Away,"CEO, co-founder",,,,,
+고대성,레브잇,Product Owner,https://www.linkedin.com/in/%EB%8C%80%EC%84%B1-%EA%B3%A0-22637a258,https://team.alwayz.co/,,,
+곽동훈,스토어스토리,대표,,https://www.saleslab.co.kr/,,,
+권혁민,스토어스토리,코파운더,,https://landing.saleslab.co.kr/a,,,
+김권봉,모트모트,대표,,https://www.motemote.kr/,,,
+김다은,MOVIN,전략리드,https://www.linkedin.com/in/daeun-grace-kim,https://movin3d.com/,,,
+김다은,굿닥터넷,CEO,,https://gooddoctornet.com/,,,
+김도원,경전사,이사,,,,,
+김동규,Capital One(bank),Software Engineer,https://www.linkedin.com/in/dkyu2823,,,,
+김보연,노무법인 파트너스,대표 노무사,,https://hrpt.kr/,,,
+김보형,르몽 주식회사,공동대표,,https://lemong.team/,,,
+김상엽,주식회사 젭,대표,https://www.linkedin.com/in/shangyup-kim,https://zep.us/,,,
+김석연,엑시나,전략마케팅 · 매니저,https://www.linkedin.com/in/seokyeon-kim-64aa93182,https://xcena.com/,,,
+김성묵,PACM PE(구 어센트 EP),사원/사모투자운용역,,,,,
+김성민,카카오/미래센터,founder staff,https://www.linkedin.com/in/quokim,,,,
+김소연,삼성전자,AX개발팀 · Staff Engineer / S/W Engineer,https://www.linkedin.com/in/soyeon-kim-41261319a,,,,
+김송아,언그래머,대표,https://www.linkedin.com/in/%EA%B9%80%EC%86%A1%EC%95%84,,,,
+김영근,OptimizerAI,CEO,https://www.linkedin.com/in/younggkim,https://www.kivo.art/,,,
+김영빈,메타코드에이치,본부장,,https://www.metacodebiz.com/,,,
+김은기,구글,개발자,https://www.linkedin.com/in/eun-kee-jeff-kim,https://about.google.com/,,,
+김재완,데일리컴파운드,대표,,,,,
+김재훈,에듀셀파,팀장,,https://map.edusherpa.kr/,,,
+김주엽,SM엔터테인먼트,변호사,,https://www.smentertainment.com/,,,
+김준형,SECA,대표이사,https://www.linkedin.com/in/junsenkim,https://secalabs.com/,,,
+김준호,수시레시피 정시레시피,대표,,https://susirecipe.com/,https://www.instagram.com/susirecipe_official/,,
+김지수,주식회사 피콘,대표,https://www.linkedin.com/in/jisu-kim-06ab8214b,https://peakon.me/,,,
+김지윤,튜링,이사,,https://gpai.app/,,,
+김태훈,주식회사 매장직결,대표,,https://uni2road.com/,https://www.instagram.com/k_ths_tory/,,
+김하연,나눔비타민,대표,https://www.linkedin.com/in/hayeon-kim-a31307235,https://www.nanumnavi.com/,https://www.instagram.com/haye0_ni/,,
+김형빈,던앤컴퍼니,대표,,,,,
+김효재,브랜드부스트,대표이사,https://www.linkedin.com/in/kimhyojae,https://brandboost.kr/,,,
+남정용,주식회사 알케,이사 CTO,,https://alche.kr/,,,
+라현진,한국경제신문,테크&사이언스부 기자,https://www.linkedin.com/in/hyunjin-ra-911138321,,,,
+류서환,제일기획,디자이너,https://www.linkedin.com/in/seowhan-ryu-108b09237,https://www.cheil.com/kr/about/,,,
+문세정,변호사,변호사,,,,,
+박규찬,코메스인베스트먼트,팀장,https://www.linkedin.com/in/gyuchan-park-861510239,http://comesi.co.kr/,,,
+박근영,주식회사 제너러티브랩,대표,,,,,
+박상우,김장 법률사무소,M&A 변호사,https://www.linkedin.com/in/sangwoo-park-8962b629a,,,,
+박성모,a16z,Head of APAC,https://www.linkedin.com/in/smp0910,https://a16z.com/global/,,,
+박인택,위시스트,마케터,https://www.linkedin.com/in/intaekpark,https://snipit.im/,,,
+박정원,Host,Host,https://www.linkedin.com/in/jungwon-park-09386a165,,,,
+박정원,세렌디스트,대표,,https://serendist.co/,https://www.instagram.com/catherinnstagram/,,
+박종호,리프라이즈,대표이사,,https://leaflyze.com/,,,
+박찬수,RX,PM,,https://rx.energy/,,,
+박찬혁,주식회사 두위드,대표,,https://www.careermizing.com/,,,
+박태윤,(주)에이피그린,CEO,https://www.linkedin.com/in/parktaeyoon,https://apgreen.net/,,,
+박현무,하이퍼노바,대표,https://www.linkedin.com/in/hyun-mu-park-578739175,https://www.hypernovacorp.com/,,,
+박현수,주식회사 태완첨단소재,대표,,https://www.taewan-ms.com/,,,
+배병윤,아르고노트에이아이,대표,https://www.linkedin.com/in/%EB%B3%91%EC%9C%A4-%EB%B0%B0-82392a2a5,https://www.argonautai.co.kr/,,,
+배지헌,윌로특허법률사무소,대표변리사,https://www.linkedin.com/in/%EB%B0%B0%EC%A7%80%ED%97%8C,https://willawip.com/,,,
+백성흠,잊힐리야,대표,,https://www.ricesoju.com/,,,
+변광범,이브이앤솔루션,사업개발,,https://www.evnsolution.com/,,,
+서소영,주식회사 콘콘,대표,,https://ozjejakso.com/,https://www.instagram.com/grow_s0_/,,https://universezone.kr/
+선현국,원테라피,CSO,https://www.linkedin.com/in/%ED%98%84%EA%B5%AD-%EC%84%A0-18b16a66,https://sajuping.app/,https://www.instagram.com/sunstargram7/,,
+성건우,현대자동차,매니저,https://www.linkedin.com/in/kunwoo-sung,,,,
+송명기,뉴앤디,대표,https://www.linkedin.com/in/myeonggi-song-322784a9,http://veasly.com/,,,
+송정수,리피즈 로보틱스,대표이사,https://www.linkedin.com/in/js-song,https://lifizz.co.kr/,,,
+송호재,에코리믹스,대표이사,,https://www.ecoremix.co.kr/,,,
+신경,RX,이사,,https://rx.energy/,,,
+신동민,Beli Labs,Founder & CEO,https://www.linkedin.com/in/shawnshin,https://www.getbeelit.com/,,,
+신동환,위버딩(주),CEO/Founder,https://www.linkedin.com/in/donghwanshin,https://www.webudding.com/,,,
+신윤철,도프제이슨,대표,,https://www.doffjason.co.kr/,,,
+신재인,바이버스 (Vibers.ai),대표 / CEO,https://www.linkedin.com/in/jayne-shin-2b06a5104,https://www.vibers-ai.dev/ko/,,,
+신재진,에스랩,대표,,,https://www.instagram.com/phd.shin/,,
+심세영,윌로특허법률사무소,변리사,,https://willawip.com/,,,
+안명현,토스페이먼츠,Director of Sales,https://www.linkedin.com/in/michael-myung-hyun-an-56938715b,https://www.tosspayments.com/,,,
+안재준,덧셈컴퍼니,대표,,https://pluscompany.kr/,,,
+양정모,Liner,Chief of Staff,,https://liner.com/,,,
+오윤록,(주)원두스튜디오,대표,,,,https://www.youtube.com/@snu_studiosha,
+오주현,(주)얼라이브스튜디오,대표이사,https://www.linkedin.com/in/johnoh7,https://aiconbiz.kr/,,,
+위희원,메이투투(주) · 앙호두,대표 (창업자),,https://anghodu.com/,https://www.instagram.com/wiheewon/,,
+유승현,컨시언스테크놀로지,CEO,https://www.linkedin.com/in/kris-yu-350510263,https://conscience.technology/,,,
+유호연,테이밍랩,대표,,https://taminglab.com/,,,
+유홍석,삼일회계법인,컨설턴트,,,,,
+이계윤,주식회사 에이지이엔티,재무이사,https://www.linkedin.com/in/kyeyoon-lee-741a5140a,https://www.ag-ent.net/,https://www.instagram.com/kyeyoon_/,,
+이문혁,볼타,대표,https://www.linkedin.com/in/glenatbolta,https://bolta.io/,,,
+이민영,민우세무법인 반포지사,대표세무사,,https://mwtax-banpo.co.kr/,https://www.instagram.com/mindal_tax/,,
+이상헌,RX,Head of Engineering,,https://rx.energy/,,,
+이승재,주식회사 에이지이엔티,영업이사,https://www.linkedin.com/in/seungjae-lee-3aa2a8202,https://www.ag-ent.net/,,,
+이온,라텔즈컴퍼니 주식회사,대표,,https://kerf.co.kr/,https://www.instagram.com/leeon_0107/,,
+이용재,Stealth,창업자,,,,,
+이윤구,디써클,공동대표,,https://www.rndcircle.io/,,,
+이장규,한국채권데이터,대표,https://www.linkedin.com/in/jklee-devall,https://chungoose.kr/,,,
+이장원,하임덱스,CEO,https://www.linkedin.com/in/leejangwon1995,https://heimdex.co/,,,
+이재규,OURO LABS,리드 / 겸임교수,https://www.linkedin.com/in/q00,,,,
+이준영,루빗,대표,,https://www.roubit.me/,,,
+이준형,Haewooso,CEO,,,https://www.instagram.com/promoter.jun/,,
+이준희,티티스튜디오,대표 이사,,,,https://www.youtube.com/@tt.studio_official,
+이지수,플라스크,Forward Deployed PO,https://www.linkedin.com/in/armelee,https://laney.app/,,,
+이지영,비나우,ceo 전략실,https://www.linkedin.com/in/jiyoung-lee-2a874a1a4,https://benow.co.kr/,,,
+이진형,청담안즈피부과의원,부원장,,,https://www.instagram.com/binary.hyung/,,
+임상원,인블로그,대표,https://www.linkedin.com/in/sangwon-im,https://neopress.ai/,https://www.instagram.com/sangw_im/,,https://inblog.ai/
+임은성,더플레이토(티로),Co-founder & CEO,https://www.linkedin.com/in/eunsung-lim,https://tiro.ooo/ko,,,
+장민제,주식회사 바이트컴퍼니,부대표/미디어 사업부 총괄,,https://www.mydailybyte.com/,,,
+장예준,"mutual Solutions, Inc.",대표,,https://mutual.solutions/,,,
+장재영,에듀셀파,팀장,,https://map.edusherpa.kr/,,,
+전용진,엑시나,반도체 엔지니어,https://www.linkedin.com/in/yongjin-jeon-636122249,https://xcena.com/,,,
+전재형,메디인테크,임상연구개발팀장,https://www.linkedin.com/in/jaehyeong-chun-md-mse-95971b161,,,,
+정설아,(주)메디올로지,CEO/약사,https://www.linkedin.com/in/jeongseola,https://www.mediology.ai/,,,
+정원정,GS E&C,CEO staff,https://www.linkedin.com/in/wonjung-chung-174137198,,,,
+정원준,탠덤스튜디오,BD(사업개발),https://www.linkedin.com/in/wonjune-chung-4a4084338,https://nomadiaskin.kr/?srsltid=AYCX9vIj47HBZTHa_6Cb27HgCkKiJZ__TH7LB4zopJxd4z8jmjt_Xh-W,,,
+정재민,에이티넘인베스트먼트,투자심사역,,https://atinuminvest.co.kr/,,,
+정채영,에듀셀파,대표,,https://edusherpa.kr/,,,
+정하진,타임트리코리아,전략,,https://timetreeapp.com/intl/ko,,https://www.youtube.com/@moneybeastkr,
+정해구,미미미누 채널,대표,,,,https://www.youtube.com/channel/UCyNHdF4hMxHUFSsPbY24p6A,
+정혜진,윌로특허법률사무소,파트너변리사,,https://willawip.com/,https://www.instagram.com/hyejin.ip/,,
+조우성,미래에셋 벤처투자,선임심사역,https://www.linkedin.com/in/woosung-cho-05163614b,,,,
+조인희,오누이,COO,,https://team.seoltab.com/,,,
+진한별,프로네바인,대표,,,,https://www.youtube.com/@ai.hanbyeol,
+최동진,LF네트웍스,변호사,,https://www.lfcorp.com/,,,
+최성웅,삶,대표,https://www.linkedin.com/in/leo-choii,https://clinic.salmcorp.com/,https://www.instagram.com/leo_choii/,,
+최원석,유미특허법인,변리사,,,,,
+최현민,국회 (국회의원 보좌진),6급 비서관 (홍보 총괄),https://www.linkedin.com/in/%ED%98%84%EB%AF%BC-%EC%B5%9C-80323730a,,,,
+최형빈,애딧앤아크코퍼레이션,대표이사,https://www.linkedin.com/in/rdod,https://adit.now/,,,
+최호준,링크알파,대표,https://www.linkedin.com/in/hojunchoi1214,https://linqalpha.com/,,,
+하규원,스틸컷,CSO,https://www.linkedin.com/in/kyuwon-ha-a73485207,https://www.stealcut.com/,,,
+한동우,코코드,대표이사,https://www.linkedin.com/in/dongwoo-han-0aa746128,https://cocode.im/,,,
+한승준,윌로특허법률사무소,부대표변리사,,https://willawip.com/,https://www.instagram.com/pilothan/,,
+함승우,Galux,프로,https://www.linkedin.com/in/seungwooham,https://galux.co.kr/,,,
+황두남,(주)신세계,변호사,,https://www.shinsegae.com/index.do,,,
+황선혜,한국화재보험협회,사내노무사,,,,,
+황성욱,(주)스텝하우,대표이사,,https://wissly.ai/,https://www.instagram.com/go_woogie/,,
+</script>
+
+<script>
+(function(){
+  const t1 = ['취급주의','아이디어 들어 있음','이쪽이 위로','던지지 마세요','창업자 탑승'];
+  const t2 = ['GARAGE SUMMIT 2026','12월 1일 화요일','청담 피플더테라스','19:00 — 익일 01:00'];
+  const fill = (el, w, sep) => { const s = w.map(x=>`<span>${x}</span><span>${sep}</span>`).join(''); el.innerHTML = s + s; };
+  fill(document.getElementById('tape1'), t1, '✕');
+  fill(document.getElementById('tape2'), t2, '●');
+
+  const intro = document.getElementById('intro');
+  let opened = false, autoTimer;
+  function rattleSound(){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+      const ctx = new AC(), sr = ctx.sampleRate, dur = 1.9;
+      const buf = ctx.createBuffer(1, sr*dur, sr), d = buf.getChannelData(0);
+      for(let i=0;i<d.length;i++){
+        const t = i/sr, ph = (t*(26 - t*6))%1;
+        d[i] = (Math.random()*2-1) * (ph < .18 ? 1 : .12) * Math.min(1, t*10) * Math.pow(1 - t/dur, 1.4) * .55;
+      }
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=900; bp.Q.value=.7;
+      const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200;
+      src.connect(bp).connect(lp).connect(ctx.destination); src.start();
+      const o = ctx.createOscillator(), og = ctx.createGain(), n = ctx.currentTime;
+      o.frequency.setValueAtTime(120, n+1.95); o.frequency.exponentialRampToValueAtTime(40, n+2.2);
+      og.gain.setValueAtTime(0, n); og.gain.setValueAtTime(.5, n+1.95); og.gain.exponentialRampToValueAtTime(.001, n+2.3);
+      o.connect(og).connect(ctx.destination); o.start(); o.stop(n+2.35);
+    }catch(e){}
+  }
+  function revealHero(){
+    intro.classList.add('gone'); document.body.classList.remove('locked');
+    window.dispatchEvent(new Event('garage:open'));
+  }
+  function openShutter(withSound){
+    if(opened) return; opened = true; clearTimeout(autoTimer);
+    if(withSound) rattleSound();
+    if(navigator.vibrate) try{ navigator.vibrate([18,40,18,40,18,60,30]); }catch(e){}
+    intro.classList.add('opening');
+    setTimeout(revealHero, 1900);
+  }
+  intro.addEventListener('click', e => {
+    if(e.target.id === 'skip'){ opened = true; clearTimeout(autoTimer); revealHero(); return; }
+    if(window.garageEnableTilt) window.garageEnableTilt();
+    openShutter(true);
+  });
+  autoTimer = setTimeout(()=>openShutter(false), 3800);
+  document.getElementById('replay').addEventListener('click', ()=>{
+    window.scrollTo(0,0);
+    intro.classList.remove('gone','opening'); document.body.classList.add('locked');
+    opened = false; autoTimer = setTimeout(()=>openShutter(false), 3800);
+  });
+
+  function parseCSV(txt){
+    const rows=[]; let row=[], cur='', q=false;
+    for(let i=0;i<txt.length;i++){
+      const c=txt[i];
+      if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){ row.push(cur); cur=''; }
+      else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+      else if(c!=='\r') cur+=c;
+    }
+    if(cur || row.length){ row.push(cur); rows.push(row); }
+    return rows.filter(r=>r.some(x=>x.trim()));
+  }
+  const rows = parseCSV(document.getElementById('csv').textContent.trim()).slice(1);
+  function classify(co, role){
+    const s = co+' '+role;
+    if(/인베스트|벤처투자|a16z|\bPE\b|심사역|사모투자/i.test(s)) return 'investor';
+    if(/변호사|변리사|노무사|세무사|회계|컨설턴트/.test(s)) return 'advisor';
+    if(/staff|전략실|부대표/i.test(role)) return 'operator';
+    if(/대표|CEO|founder|창업자|코파운더/i.test(role)) return 'founder';
+    return 'operator';
+  }
+  const LABEL = {all:'전체', founder:'창업자', investor:'투자자', advisor:'전문가', operator:'현업'};
+  const people = rows.map(r=>({
+    name:r[0]||'', co:r[1]||'', role:r[2]||'',
+    links:[['링크드인',r[3]],['웹사이트',r[4]],['인스타그램',r[5]],['유튜브',r[6]],['웹사이트 2',r[7]]].filter(l=>l[1] && /^https?:\/\//.test(l[1].trim())),
+    type: classify(r[1]||'', r[2]||'')
+  }));
+  document.getElementById('pcount').textContent = people.length;
+  const esc = s => s.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const grid = document.getElementById('grid');
+  grid.innerHTML = people.map(p=>`<article class="waybill t-${p.type}" data-type="${p.type}" data-q="${esc((p.name+' '+p.co+' '+p.role).toLowerCase())}">
+      <div class="wb-head"><b>${LABEL[p.type]}</b><span>GARAGE SUMMIT</span></div>
+      <div class="wb-body">
+        <div class="wb-name">${esc(p.name)}</div>
+        <div class="wb-co"><div>${esc(p.co)}</div><p>${esc(p.role)}</p></div>
+        ${p.links.length ? `<div class="wb-links">${p.links.map(l=>`<a href="${esc(l[1].trim())}" target="_blank" rel="noopener noreferrer">${l[0]} ↗</a>`).join('')}</div>` : ''}
+      </div>
+      <div class="wb-bar" aria-hidden="true"></div>
+    </article>`).join('');
+  const cards = [...grid.children];
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{rootMargin:'0px 0px -6% 0px'}) : null;
+  cards.forEach(c=> io ? io.observe(c) : c.classList.add('in'));
+
+  const counts = people.reduce((a,p)=>(a[p.type]=(a[p.type]||0)+1,a),{all:people.length});
+  const chips = document.getElementById('chips');
+  chips.innerHTML = Object.keys(LABEL).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='all'}">${LABEL[k]}<i>${counts[k]||0}</i></button>`).join('');
+  let cat='all';
+  const q = document.getElementById('q'), cnt = document.getElementById('cnt'), empty = document.getElementById('empty');
+  function apply(){
+    const term = q.value.trim().toLowerCase(); let n=0;
+    cards.forEach(c=>{
+      const ok = (cat==='all' || c.dataset.type===cat) && (!term || c.dataset.q.includes(term));
+      c.style.display = ok ? '' : 'none';
+      if(ok){ n++; c.classList.add('in'); }
+    });
+    cnt.textContent = `${n}명`;
+    empty.style.display = n ? 'none' : 'block';
+  }
+  chips.addEventListener('click', e=>{
+    const b = e.target.closest('.chip'); if(!b) return;
+    cat = b.dataset.k;
+    chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
+    apply();
+  });
+  q.addEventListener('input', apply);
+  apply();
+})();
+</script>
+<script>
+/* 송장 스티커: 자이로 기울기 + 팔랑임 */
+(function(){
+  const card = document.querySelector('.ship'), wrap = document.querySelector('.label-wrap');
+  if(!card || !wrap) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gx = 0, gy = 0, tx = 0, ty = 0, hasGyro = false, base = null;
+  function onOri(e){
+    if(e.beta == null) return;
+    if(!hasGyro){ hasGyro = true; base = e.beta; }          // 처음 들고 있던 각도를 기준으로
+    base += (e.beta - base) * .01;                           // 자세가 바뀌면 기준도 천천히 따라감
+    gx = Math.max(-1, Math.min(1, (e.beta - base) / 20));
+    gy = Math.max(-1, Math.min(1, (e.gamma || 0) / 25));
+  }
+  let enabled = false;
+  function enable(){
+    if(enabled) return;
+    const D = window.DeviceOrientationEvent;
+    if(D && typeof D.requestPermission === 'function'){
+      D.requestPermission().then(s=>{ if(s === 'granted'){ enabled = true; window.addEventListener('deviceorientation', onOri); } }).catch(()=>{});
+    }else if(D){ enabled = true; window.addEventListener('deviceorientation', onOri); }
+  }
+  window.garageEnableTilt = enable;
+  if(!(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')) enable();
+  card.addEventListener('click', enable);
+  wrap.addEventListener('pointermove', e=>{
+    if(hasGyro || e.pointerType === 'touch') return;
+    const r = card.getBoundingClientRect();
+    gy = Math.max(-1, Math.min(1, ((e.clientX - r.left)/r.width - .5)*2));
+    gx = Math.max(-1, Math.min(1, ((e.clientY - r.top)/r.height - .5)*2));
+  });
+  wrap.addEventListener('pointerleave', ()=>{ if(!hasGyro){ gx = 0; gy = 0; } });
+
+  let running = false, inView = false;
+  function frame(now){
+    if(!running) return;
+    const t = now / 1000;
+    tx += (gx - tx) * .08; ty += (gy - ty) * .08;
+    const fl = reduce ? 0 : 1;
+    const rx = -tx*11 + Math.sin(t*1.15)*2.2*fl + Math.sin(t*2.7)*.6*fl;
+    const ry =  ty*13 + Math.sin(t*.85 + 1)*2.8*fl;
+    const rz = -1 + Math.sin(t*.6)*.7*fl;
+    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+    card.style.setProperty('--sx', (50 + ry*4).toFixed(1) + '%');
+    card.style.setProperty('--sy', (40 - rx*4).toFixed(1) + '%');
+    card.style.setProperty('--shx', (-ry*1.4).toFixed(1) + 'px');
+    card.style.setProperty('--shy', (18 + rx*1.2).toFixed(1) + 'px');
+    card.style.setProperty('--pa', (14 + Math.sin(t*2.1)*12*fl + Math.sin(t*5.3)*3*fl).toFixed(1) + 'deg');   // 귀퉁이 팔랑
+    requestAnimationFrame(frame);
+  }
+  function play(){ if(running || !inView || document.hidden) return; running = true; requestAnimationFrame(frame); }
+  function stop(){ running = false; }
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ inView = es[0].isIntersecting; inView ? play() : stop(); }).observe(wrap);
+  else { inView = true; play(); }
+  document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : play());
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const cv = document.getElementById('fall'), hero = document.getElementById('top');
+  if(!window.THREE || !cv) return;
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true}); }catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.75));
+  renderer.autoClear = false;
+  const cvF = document.getElementById('fallFront');
+  let rendererF = null;
+  try{
+    rendererF = new THREE.WebGLRenderer({canvas:cvF, antialias:true, alpha:true});
+    rendererF.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.75));
+    rendererF.setClearColor(0x000000, 0); rendererF.autoClear = false;
+  }catch(e){ rendererF = null; }
+  const sceneF = new THREE.Scene();             // 글자 앞 박스
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+  camera.position.set(0, 0, 18);
+  const isMobile = window.innerWidth < 700;
+  const quadCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const VS = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`;
+
+  /* ---------- 1) 구름 텍스처를 시작할 때 한 번만 생성 (이음새 없이 반복) ---------- */
+  const GEN_FS = `
+    precision highp float; varying vec2 vUv; uniform float seed, th, P;
+    float h(vec2 i, float per){ i = mod(i, per); return fract(sin(dot(i + seed, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 x, float per){ vec2 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+      return mix(mix(h(i,per),h(i+vec2(1,0),per),f.x), mix(h(i+vec2(0,1),per),h(i+vec2(1,1),per),f.x), f.y); }
+    float fbm(vec2 uv){ float v=0., a=.5, f=1.; for(int i=0;i<6;i++){ v+=a*n(uv*P*f, P*f); f*=2.; a*=.5; } return v; }
+    float field(vec2 uv){ return fbm(uv) + (n(uv*3., 3.) - .5)*.3; }   // 큰 덩어리 + 디테일
+    void main(){
+      float c = field(vUv);
+      float l = field(vUv + vec2(-.006, .014));                         // 위쪽(해) 방향 샘플
+      float dens = smoothstep(th, th + .07, c);
+      float shade = clamp(.72 + (c - l)*7., 0., 1.);                  // 윗면 밝게, 아랫면 옅은 그늘
+      float core = smoothstep(th + .12, th + .45, c);
+      vec3 col = mix(vec3(.84,.89,.96), vec3(1.), shade);
+      col = mix(col, vec3(.90,.93,.98), core*.25);
+      gl_FragColor = vec4(col, dens);
+    }`;
+  const TEX = isMobile ? 1024 : 2048;
+  function makeClouds(seed, th, P, r){
+    r = r || renderer;
+    const rt = new THREE.WebGLRenderTarget(TEX, TEX, {wrapS:THREE.RepeatWrapping, wrapT:THREE.RepeatWrapping,
+      minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, depthBuffer:false});
+    const s = new THREE.Scene();
+    s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+      uniforms:{seed:{value:seed}, th:{value:th}, P:{value:P}}, vertexShader:VS, fragmentShader:GEN_FS})));
+    r.setRenderTarget(rt); r.clear(); r.render(s, quadCam); r.setRenderTarget(null);
+    return rt.texture;
+  }
+  const cFar  = makeClouds(3.1, .70, 4.);   // 먼 구름: 촘촘
+  const cMid  = makeClouds(17.7, .73, 3.);  // 중간
+  const cNear = makeClouds(41.3, .72, 3.);  // 가까운 큰 뭉게구름
+  const cFront= makeClouds(73.9, .70, 2., rendererF);  // 박스 앞을 지나는 드문 구름
+
+  /* ---------- 2) 매 프레임: 하늘 + 구름 레이어만 흘려보냄 (가벼움) ---------- */
+  const U = { t:{value:0}, asp:{value:1}, cFar:{value:cFar}, cMid:{value:cMid}, cNear:{value:cNear}, cFront:{value:cFront} };
+  const LAYER = `
+    vec4 L(sampler2D tx, vec2 uv, float sc, float sp, float xo){
+      vec2 p = vec2((uv.x - .5)*asp, uv.y) / sc + vec2(xo, -t*sp);
+      return texture2D(tx, p);
+    }`;
+  const skyScene = new THREE.Scene();
+  skyScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+    uniforms:U, vertexShader:VS, depthTest:false, depthWrite:false,
+    fragmentShader:`
+      precision highp float; varying vec2 vUv; uniform float t, asp; uniform sampler2D cFar, cMid, cNear;
+      ${LAYER}
+      void main(){
+        vec2 uv = vUv;
+        vec3 sky = mix(vec3(.60,.82,.99), vec3(.05,.38,.90), smoothstep(-.25, 1.05, uv.y));   // 청명한 그라데이션
+        vec2 sp = vec2((uv.x-.85)*asp, uv.y-.95);
+        sky += vec3(1.,.97,.88) * exp(-dot(sp,sp)*6.) * .35;                                    // 오른쪽 위 햇빛
+        vec3 col = sky;
+        vec4 a = L(cFar,  uv, 1.1, .010, .0);  col = mix(col, mix(a.rgb, sky, .22), a.a*.8);
+        vec4 b = L(cMid,  uv, 1.9, .028, .37); col = mix(col, mix(b.rgb, sky, .12), b.a*.95);
+        vec4 c = L(cNear, uv, 2.2, .060, .71); col = mix(col, c.rgb, c.a);
+        gl_FragColor = vec4(col, 1.);
+      }`
+  })));
+  const frontScene = new THREE.Scene();
+  frontScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({
+    uniforms:U, vertexShader:VS, depthTest:false, depthWrite:false, transparent:true,
+    fragmentShader:`
+      precision highp float; varying vec2 vUv; uniform float t, asp; uniform sampler2D cFront;
+      ${LAYER}
+      void main(){
+        vec4 f = L(cFront, vUv, 3.4, .13, .2);
+        gl_FragColor = vec4(f.rgb, f.a*.92);
+      }`
+  })));
+
+  /* ---------- 박스 (로우폴리) ---------- */
+  function addLights(sc){
+    sc.add(new THREE.HemisphereLight(0xe6f3ff, 0xb98a55, .62));
+    const dl = new THREE.DirectionalLight(0xffffff, .72); dl.position.set(5, 8, 7); sc.add(dl);
+  }
+  addLights(scene); addLights(sceneF);
+  const S = c => new THREE.MeshStandardMaterial({color:c, flatShading:true, roughness:.95, metalness:0});
+  const mKraft = [S(0xc99a63), S(0xbd8d56), S(0xd4a66f)], mTape = S(0xe8cd95), mInner = S(0x7d552f), mStk = S(0x2350f5);
+  const fr = x => x - Math.floor(x);
+  function jitter(geo, amp){                      // 같은 위치의 꼭짓점은 같은 양만큼 → 틈 없이 찌그러짐
+    const p = geo.attributes.position, v = new THREE.Vector3();
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p, i);
+      const k = Math.round(v.x*40)*12.9898 + Math.round(v.y*40)*78.233 + Math.round(v.z*40)*37.719;
+      p.setXYZ(i, v.x + (fr(Math.sin(k)*43758.5)-.5)*amp, v.y + (fr(Math.sin(k+1.7)*43758.5)-.5)*amp, v.z + (fr(Math.sin(k+3.1)*43758.5)-.5)*amp);
+    }
+    p.needsUpdate = true; geo.computeVertexNormals();
+  }
+  function chamferBox(w, h, d, b){                // 모서리를 깎은 상자
+    const x = w/2 - b, y = h/2 - b, sh = new THREE.Shape();
+    sh.moveTo(-x,-y); sh.lineTo(x,-y); sh.lineTo(x,y); sh.lineTo(-x,y); sh.lineTo(-x,-y);
+    const g = new THREE.ExtrudeGeometry(sh, {depth:d-2*b, bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelSegments:1, curveSegments:1});
+    g.translate(0, 0, -(d-2*b)/2);
+    return g;
+  }
+  function makeBox(){
+    const w = .9 + Math.random()*1.4, h = .7 + Math.random()*1.0, d = .8 + Math.random()*1.1;
+    const open = Math.random() < .35, g = new THREE.Group(), kr = mKraft[Math.floor(Math.random()*3)];
+    const add = (gw,gh,gd,x,y,z,m,amp,parent) => { const geo = new THREE.BoxGeometry(gw,gh,gd); if(amp) jitter(geo, amp);
+      const me = new THREE.Mesh(geo, m); me.position.set(x,y,z); (parent||g).add(me); return me; };
+    if(!open){
+      const geo = chamferBox(w, h, d, Math.min(w,h,d)*.09); jitter(geo, .04);
+      g.add(new THREE.Mesh(geo, kr));
+      const tw = w*.22;
+      add(tw, .035, d*1.02, 0, h/2+.004, 0, mTape);                 // 윗면 테이프
+      add(tw, h*.32, .035, 0, h/2-h*.16, d/2+.012, mTape);          // 앞으로 감긴 테이프
+      add(tw, h*.32, .035, 0, h/2-h*.16, -d/2-.012, mTape);         // 뒤로 감긴 테이프
+    }else{
+      const t = .07;
+      add(w, t, d, 0, -h/2+t/2, 0, kr, .02);                         // 바닥
+      add(w, h, t, 0, 0,  d/2-t/2, kr, .02);                         // 앞뒤 벽
+      add(w, h, t, 0, 0, -d/2+t/2, kr, .02);
+      add(t, h, d-2*t,  w/2-t/2, 0, 0, kr, .02);                     // 좌우 벽
+      add(t, h, d-2*t, -w/2+t/2, 0, 0, kr, .02);
+      add(w-2*t, .01, d-2*t, 0, -h/2+t+.006, 0, mInner);            // 어두운 안쪽
+      const a = .45 + Math.random()*.6;
+      [1,-1].forEach(s=>{                                            // 긴 날개
+        const pv = new THREE.Group(); pv.position.set(0, h/2, s*d/2);
+        add(w*.98, t*.8, d*.48, 0, 0, s*d*.24, kr, .015, pv); pv.rotation.x = -s*a; g.add(pv);
+      });
+      [1,-1].forEach(s=>{                                            // 짧은 날개
+        const pv = new THREE.Group(); pv.position.set(s*w/2, h/2, 0);
+        add(w*.3, t*.8, d*.9, s*w*.15, 0, 0, kr, .015, pv); pv.rotation.z = s*(.8 + Math.random()*.6); g.add(pv);
+      });
+    }
+    if(Math.random() < .3) add(Math.min(.44, w*.4), .28, .03, -w*.2, -h*.12, d/2 + .02, mStk);   // 파란 스티커
+    g.userData = { v:0, vmax:2.2 + Math.random()*2.6, rx:(Math.random()-.5)*1.6, ry:(Math.random()-.5)*1.6, rz:(Math.random()-.5)*1.2 };
+    g.rotation.set(Math.random()*6, Math.random()*6, Math.random()*6);
+    scene.add(g); return g;
+  }
+  const halfH = z => Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * (camera.position.z - z);
+  function place(b, initial){
+    const z = -12 + Math.random()*14, hh = halfH(z), hw = hh*camera.aspect;
+    b.position.set((Math.random()*2-1)*hw*1.05, hh + 2 + (initial ? Math.random()*hh*1.6 : Math.random()*3), z);
+    b.userData.v = initial ? b.userData.vmax*.5 : 0;
+    (rendererF && z > -3 ? sceneF : scene).add(b);   // 가까운 박스는 글자 앞으로
+  }
+  const boxes = Array.from({length: isMobile ? 18 : 30}, makeBox);
+
+  function resize(){
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+    U.asp.value = w/h;
+    if(rendererF) rendererF.setSize(w, h, false);
+  }
+  resize(); window.addEventListener('resize', resize);
+  boxes.forEach(b=>place(b, true));
+
+  let tx = 0, ty = 0;
+  hero.addEventListener('pointermove', e=>{
+    const r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left)/r.width - .5) * 2.4;
+    ty = ((e.clientY - r.top)/r.height - .5) * -1.6;
+  });
+
+  function draw(){
+    renderer.setRenderTarget(null); renderer.clear();
+    renderer.render(skyScene, quadCam);
+    renderer.render(scene, camera);
+    if(rendererF){ rendererF.clear(); rendererF.render(sceneF, camera); rendererF.render(frontScene, quadCam); }
+    else renderer.render(frontScene, quadCam);
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = false, visible = true, last = 0, skyT = 0, falling = false;
+  const G = 3.2;
+  function frame(t){
+    if(!running) return;
+    const dt = Math.min((t - last)/1000 || 0, .05); last = t;
+    skyT += dt; U.t.value = skyT;
+    camera.position.x += (tx - camera.position.x)*.04;
+    camera.position.y += (ty - camera.position.y)*.04;
+    camera.lookAt(0,0,0);
+    if(falling) for(const b of boxes){
+      const u = b.userData;
+      u.v = Math.min(u.v + G*dt, u.vmax);
+      b.position.y -= u.v*dt;
+      b.rotation.x += u.rx*dt; b.rotation.y += u.ry*dt; b.rotation.z += u.rz*dt;
+      if(b.position.y < -halfH(b.position.z) - 2.5) place(b, false);
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+  function play(){ if(running || reduce || !visible || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+  function stop(){ running = false; }
+  window.addEventListener('garage:open', ()=>{
+    if(reduce){
+      boxes.forEach(b=>{ const z=-12+Math.random()*14, hh=halfH(z); b.position.set((Math.random()*2-1)*hh*camera.aspect,(Math.random()*2-1)*hh,z); });
+      draw(); return;
+    }
+    boxes.forEach(b=>place(b, true)); falling = true; play();
+  });
+  draw(); play();
+  if('IntersectionObserver' in window)
+    new IntersectionObserver(es=>{ visible = es[0].isIntersecting; visible ? play() : stop(); }).observe(hero);
+  document.addEventListener('visibilitychange', ()=> document.hidden ? stop() : play());
+})();
+</script>
+</body>
+</html>

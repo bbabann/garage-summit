@@ -348,10 +348,6 @@ footer .btn{margin-top:26px}
   </div>
 </section>
 
-<footer>
-  <div class="f-title">서로의 일에<br>힘을 보태는 사람들.</div>
-  <button class="btn btn-blue" id="replay">셔터 내리기 ↓</button>
-</footer>
 
 <script type="text/plain" id="csv">이름,회사,직책·직급,링크드인,회사 사이트,인스타그램,유튜브,회사 사이트 2
 강대엽,커리어블,대표,,,,,
@@ -523,11 +519,6 @@ footer .btn{margin-top:26px}
     openShutter(true);
   });
   autoTimer = setTimeout(()=>openShutter(false), 3800);
-  document.getElementById('replay').addEventListener('click', ()=>{
-    window.scrollTo(0,0);
-    intro.classList.remove('gone','opening'); document.body.classList.add('locked');
-    opened = false; autoTimer = setTimeout(()=>openShutter(false), 3800);
-  });
 
   function parseCSV(txt){
     const rows=[]; let row=[], cur='', q=false;

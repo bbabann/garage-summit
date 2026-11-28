@@ -635,11 +635,12 @@ footer .btn{margin-top:26px}
     const s = co+' '+role;
     if(/인베스트|벤처투자|a16z|\bPE\b|심사역|사모투자/i.test(s)) return 'investor';
     if(/변호사|변리사|노무사|세무사|회계|컨설턴트/.test(s)) return 'advisor';
-    if(/staff|전략실|부대표/i.test(role)) return 'operator';
+    if(/staff|전략실/i.test(role)) return 'operator';                        // 대표 보좌 역할은 현업
+    if(/이사|임원|부대표|본부장|\bC[A-Z]O\b|Director/i.test(role)) return 'founder';   // 이사·임원급 → 창업자/임원
     if(/대표|CEO|founder|창업자|코파운더/i.test(role)) return 'founder';
     return 'operator';
   }
-  const LABEL = {all:'전체', founder:'창업자', investor:'투자자', advisor:'전문가', operator:'현업'};
+  const LABEL = {all:'전체', founder:'창업자/임원', investor:'투자자', advisor:'전문가', operator:'현업'};
   const people = rows.map(r=>({
     name:r[0]||'', co:r[1]||'', role:r[2]||'',
     links:[['링크드인',r[3]],['웹사이트',r[4]],['인스타그램',r[5]],['유튜브',r[6]],['웹사이트 2',r[7]]].filter(l=>l[1] && /^https?:\/\//.test(l[1].trim())),
